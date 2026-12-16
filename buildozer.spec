@@ -494,3 +494,4 @@ warn_on_root = 0
 #
 #   Environment variable overrides have priority over profile overrides.
 android.accept_sdk_license = True
+android.skip_update = True
