@@ -33,6 +33,11 @@ jobs:
           yes | ./cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
           ./cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
+      - name: Fix sdkmanager path for Buildozer
+        run: |
+          mkdir -p ~/.buildozer/android/platform/android-sdk/tools/bin
+          ln -sf ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
+
       - name: Install Buildozer
         run: |
           pip install --upgrade pip
@@ -47,4 +52,3 @@ jobs:
         with:
           name: neon-pong-apk
           path: bin/*.apk
-      
